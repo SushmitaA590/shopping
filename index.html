@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Fruit Shop — Fresh Fruits Online</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-grid">
+        <h1 class="logo">Fruit Shop</h1>
+        <nav class="site-nav">
+          <a href="login.html">Login</a>
+          <a href="register.html">Register</a>
+        </nav>
+        <input id="search" class="search" type="search" placeholder="Search fruits..." />
+        <button id="cart-btn" class="cart-btn" aria-label="Open cart">
+          🧺 <span id="cart-count" class="cart-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h2>Fresh fruits delivered to your door</h2>
+        <p>Hand-picked, organic, and bursting with flavor.</p>
+      </section>
+
+      <section class="promo">
+        <div class="promo-inner">
+          <strong>Spring Offer:</strong> Free delivery for orders over $25 — use code <em>FRESH25</em>
+        </div>
+      </section>
+
+      <section class="categories container">
+        <h3>Shop by category</h3>
+        <div class="cats">
+          <button onclick="document.getElementById('search').value='Apple';renderProducts('Apple')">Apples</button>
+          <button onclick="document.getElementById('search').value='Banana';renderProducts('Banana')">Bananas</button>
+          <button onclick="document.getElementById('search').value='Strawberry';renderProducts('Strawberry')">Berries</button>
+          <button onclick="document.getElementById('search').value='Orange';renderProducts('Orange')">Citrus</button>
+        </div>
+      </section>
+
+      <section id="featured" class="featured container">
+        <h3>Featured picks</h3>
+        <div id="featured-grid" class="featured-grid"></div>
+      </section>
+
+      <section class="testimonials container">
+        <h3>What customers say</h3>
+        <blockquote>"Fast delivery and the fruits were incredibly fresh." — Maria</blockquote>
+        <blockquote>"Great variety and excellent quality." — James</blockquote>
+      </section>
+
+      <section class="newsletter container">
+        <h3>Join our newsletter</h3>
+        <form id="newsletter-form">
+          <input id="nl-email" type="email" placeholder="Your email" required />
+          <button class="btn primary" type="submit">Subscribe</button>
+        </form>
+      </section>
+
+      <section id="products" class="products-grid" aria-live="polite"></section>
+    </main>
+
+    <div id="cart-modal" class="cart-modal" aria-hidden="true">
+      <div class="cart-panel">
+        <header class="cart-header">
+          <h3>Your Cart</h3>
+          <button id="close-cart" class="close-cart">✕</button>
+        </header>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-footer">
+          <div class="cart-total">Total: $<span id="cart-total">0.00</span></div>
+          <button id="checkout" class="btn primary">Checkout</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">© <span id="year"></span> Fruit Shop</div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
